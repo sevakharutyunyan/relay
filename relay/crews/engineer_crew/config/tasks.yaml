@@ -1,0 +1,34 @@
+coding_task:
+  description: >
+    Implement the following plan in the repository at: {workspace}
+
+    Plan:
+    {plan}
+
+    Review feedback (address every point if provided):
+    {review_feedback}
+
+    Use FileReadTool to read existing files before modifying.
+    Use FileWriterTool to write new or changed files.
+    All file paths must be absolute paths under {workspace}.
+  expected_output: >
+    List of files created or modified, one absolute path per line.
+  agent: engineer
+
+testing_task:
+  description: >
+    In the repository at: {workspace}
+
+    1. Detect and run project setup:
+       - pyproject.toml or setup.py present → pip install -e .
+       - requirements.txt present → pip install -r requirements.txt
+       - package.json present → npm install
+    2. Run the test suite:
+       - pytest available → pytest -v --tb=short
+       - package.json has test script → npm test
+    3. Report full results.
+  expected_output: >
+    JSON object: {"tests_passing": true|false, "output": "...full stdout/stderr..."}
+  agent: qa_engineer
+  context:
+    - coding_task

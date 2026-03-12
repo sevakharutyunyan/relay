@@ -1,0 +1,20 @@
+review_task:
+  description: >
+    Review the code in the repository at: {workspace}
+    against this plan:
+    {plan}
+
+    Steps:
+    1. Use DirectoryReadTool and FileReadTool to read the changed files.
+    2. Use DeepWiki ask_question to verify the implementation against official
+       docs of any library used.
+    3. Evaluate: correctness, test coverage, adherence to the plan.
+
+    Return a JSON object with exactly two fields:
+    - "verdict": "approved" or "revise"
+    - "feedback": empty string if approved, or a numbered list of specific issues if revise
+  expected_output: >
+    JSON: {"verdict": "approved", "feedback": ""}
+    or
+    {"verdict": "revise", "feedback": "1. file.py line N: issue\n2. ..."}
+  agent: reviewer

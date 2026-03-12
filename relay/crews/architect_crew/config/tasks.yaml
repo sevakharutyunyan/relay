@@ -1,0 +1,15 @@
+plan_task:
+  description: >
+    Plan the following task for the repository cloned at: {workspace}
+
+    Task:
+    {task}
+
+    Steps:
+    1. Use DirectoryReadTool and FileReadTool to explore {workspace} and understand the existing code.
+    2. Use DeepWiki ask_question to research any library or framework you plan to use.
+    3. Produce a detailed implementation plan.
+  expected_output: >
+    Markdown plan with sections: Overview, Files to Create/Modify, Implementation Steps, Test Strategy.
+  agent: architect
+  markdown: true
